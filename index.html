@@ -160,7 +160,8 @@ main{padding-block:28px 48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .pic{background:var(--img);aspect-ratio:4/3;position:relative;display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:contain;padding:10px}
+.pic{overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;mix-blend-mode:multiply}
 .pic svg{width:72%;height:72%}
 .cat{position:absolute;top:10px;left:10px;background:var(--red);color:var(--red-ink);font:800 italic 14px "Saira Condensed";text-transform:uppercase;padding:2px 9px;border-radius:4px}
 .ver{position:absolute;top:10px;right:10px;background:#0b0b0c;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px}
@@ -679,20 +680,20 @@ const P=[
  {id:1,t:'aire',oem:'28113-1R100',ref:'CA-H216P',p:8990,pt:null,pc:null,img:'aire-accent.webp',conf:1,fit:[['Hyundai',['Accent','Veloster','i30'],'1.4 / 1.6',2011,2020],['Kia',['Rio'],'1.4 / 1.6',2011,2020]]},
  {id:2,t:'aire',oem:'17801-0L040',ref:'CA-1385U',p:11990,pt:null,pc:null,conf:0,fit:[['Toyota',['Hilux','Fortuner','Innova'],'2.5 / 3.0 diésel · 4.0',2005,2015]]},
  {id:3,t:'aire',oem:'17801-0Y040',ref:'CA-1021U',p:8990,pt:null,pc:null,img:'aire-yaris.webp',conf:1,fit:[['Toyota',['Yaris'],'1.3 / 1.5',2006,2020]]},
- {id:4,t:'aire',oem:'96827723',ref:'CA-G723P',p:8990,pt:null,pc:null,conf:1,fit:[['Chevrolet',['Sail','Aveo'],'1.4 / 1.5 / 1.6',2010,2021]]},
+ {id:4,t:'aire',oem:'96827723',ref:'CA-G723P',p:8990,pt:null,pc:null,img:'aire-96827723.webp',conf:1,fit:[['Chevrolet',['Sail','Aveo'],'1.4 / 1.5 / 1.6',2010,2021]]},
  {id:5,t:'aire',oem:'16546-ED500',ref:'CA-241U',p:8990,pt:null,pc:null,img:'aire-versa.webp',conf:1,fit:[['Nissan',['Versa','March','Note','Tiida'],'1.5 / 1.6 / 1.8',2006,2021]]},
  {id:6,t:'cabina',oem:'97133-1R000',alt:'97133-D1000',ref:'CC-H086K',p:9490,pt:null,pc:null,conf:0,fit:[['Hyundai',['Accent'],'',null,null],['Kia',['Rio'],'',null,null]]},
  {id:7,t:'cabina',oem:'97133-07000',ref:'97133-07000',p:6990,pt:null,pc:null,img:'cabina-i10.webp',conf:1,fit:[['Hyundai',['Grand i10'],'1.0 / 1.1 / 1.2 / 1.25',2011,2023],['Kia',['Morning','Picanto'],'1.0 / 1.1 / 1.2 / 1.25',2011,2023]]},
  {id:8,t:'cabina',oem:'87139-YZZ20',alt:'87139-07010',ref:'CC-1118K',p:8990,pt:null,pc:null,conf:0,fit:[['Toyota',['Yaris','Corolla','RAV4'],'',null,null]]},
  {id:9,t:'cabina',oem:'87139-0K060',ref:'CC-1120K',p:9490,pt:null,pc:null,conf:0,fit:[['Toyota',['Hilux','Fortuner'],'',null,null]]},
- {id:10,t:'cabina',oem:'13271190',ref:'CC-G890K',p:9490,pt:null,pc:null,conf:1,fit:[['Chevrolet',['Cruze','Orlando'],'1.8 / 2.0 diésel',2009,2017]]},
+ {id:10,t:'cabina',oem:'13271190',ref:'CC-G890K',p:9490,pt:null,pc:null,img:'cabina-13271190.webp',conf:1,fit:[['Chevrolet',['Cruze','Orlando'],'1.8 / 2.0 diésel',2009,2017]]},
  {id:11,t:'cabina',oem:'27277-ED000',ref:'27277-ED000',p:7490,pt:null,pc:null,conf:0,fit:[['Nissan',['Versa','Tiida','March'],'',null,null]]},
- {id:12,t:'aceite',oem:'26300-35504',ref:'CO-7241',p:5490,pt:null,pc:null,conf:1,fit:[['Hyundai',['Accent','Grand i10'],'1.0 / 1.2 / 1.4 / 1.6',2011,2024],['Kia',['Rio','Morning'],'1.0 / 1.2 / 1.4 / 1.6',2011,2024]]},
- {id:13,t:'aceite',oem:'26300-35503',ref:'CO-7241',p:5490,pt:null,pc:null,conf:1,fit:[['Hyundai',['Accent'],'1.4 / 1.5 / 1.6 / 2.0',2005,2020],['Kia',['Rio','Cerato','Morning'],'1.4 / 1.5 / 1.6 / 2.0',2005,2020]]},
+ {id:12,t:'aceite',oem:'26300-35504',ref:'CO-7241',p:5490,pt:null,pc:null,img:'aceite-26300-35504.webp',conf:1,fit:[['Hyundai',['Accent','Grand i10'],'1.0 / 1.2 / 1.4 / 1.6',2011,2024],['Kia',['Rio','Morning'],'1.0 / 1.2 / 1.4 / 1.6',2011,2024]]},
+ {id:13,t:'aceite',oem:'26300-35503',ref:'CO-7241',p:5490,pt:null,pc:null,img:'aceite-26300-35503.webp',conf:1,fit:[['Hyundai',['Accent'],'1.4 / 1.5 / 1.6 / 2.0',2005,2020],['Kia',['Rio','Cerato','Morning'],'1.4 / 1.5 / 1.6 / 2.0',2005,2020]]},
  {id:14,t:'aceite',oem:'90915-YZZD2',ref:'CO-7710',p:5490,pt:null,pc:null,img:'aceite-yaris.webp',conf:1,fit:[['Toyota',['Yaris','Corolla','Hilux'],'1.5 / 1.6 / 1.8 / 2.4',2000,2023]]},
- {id:15,t:'aceite',oem:'90915-YZZE1',ref:'CO-7707',p:5490,pt:null,pc:null,conf:1,fit:[['Toyota',['Hilux','Fortuner','Hiace'],'2.5 / 2.8 / 3.0 diésel',2005,2023]]},
- {id:16,t:'aceite',oem:'15208-65F0A',ref:'CO-7409',p:5490,pt:null,pc:null,conf:1,fit:[['Nissan',['Versa','March','Tiida','V16'],'1.5 / 1.6 / 1.8',2000,2022]]},
- {id:17,t:'aceite',oem:'94797406',ref:'CO-H05',p:5490,pt:null,pc:null,conf:1,fit:[['Chevrolet',['Sail','Spark GT'],'1.2 / 1.4 / 1.5',2011,2020]]}
+ {id:15,t:'aceite',oem:'90915-YZZE1',ref:'CO-7707',p:5490,pt:null,pc:null,img:'aceite-90915-yzze1.webp',conf:1,fit:[['Toyota',['Hilux','Fortuner','Hiace'],'2.5 / 2.8 / 3.0 diésel',2005,2023]]},
+ {id:16,t:'aceite',oem:'15208-65F0A',ref:'CO-7409',p:5490,pt:null,pc:null,img:'aceite-15208-65f0a.webp',conf:1,fit:[['Nissan',['Versa','March','Tiida','V16'],'1.5 / 1.6 / 1.8',2000,2022]]},
+ {id:17,t:'aceite',oem:'94797406',ref:'CO-H05',p:5490,pt:null,pc:null,img:'aceite-94797406.webp',conf:1,fit:[['Chevrolet',['Sail','Spark GT'],'1.2 / 1.4 / 1.5',2011,2020]]}
 ];
 const KITS=[{n:'Toyota Yaris',ids:[14,3,8]},{n:'Nissan Versa',ids:[16,5,11]},{n:'Hyundai Accent',ids:[12,1,6]}];
 const TN={aire:'Filtro de aire',cabina:'Filtro de cabina',aceite:'Filtro de aceite'};
