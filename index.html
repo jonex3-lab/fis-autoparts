@@ -290,6 +290,38 @@ button.pic{border:0;width:100%;padding:0;cursor:pointer;font:inherit;color:inher
 .sgi>div:last-child{text-align:right;display:grid;gap:4px;justify-items:end}
 .btn.sm{min-height:34px;padding:6px 12px;font-size:13px}
 .toast{white-space:nowrap}
+.added{position:fixed;z-index:58;top:calc(72px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--fg);border:1px solid var(--line);border-top:3px solid var(--ok);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.55);padding:16px;display:grid;gap:12px;transform-origin:top right;animation:addIn .32s cubic-bezier(.2,1.3,.4,1) both}
+.added::before{content:"";position:absolute;top:-9px;right:46px;width:14px;height:14px;background:var(--bg);border-left:1px solid var(--line);border-top:3px solid var(--ok);transform:rotate(45deg)}
+.added.out{animation:addOut .2s ease-in both}
+@keyframes addIn{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes addOut{to{opacity:0;transform:translateY(-8px) scale(.97)}}
+.ad-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.ad-h .ck{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#06210f;display:grid;place-items:center;font-size:15px;flex:none;animation:ckPop .45s .1s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes ckPop{from{transform:scale(0)}to{transform:scale(1)}}
+.ad-h .x{margin-left:auto;width:36px;height:36px;font-size:16px}
+.ad-it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--surface);border-radius:12px;padding:10px}
+.ad-it .th{width:64px;height:64px;border-radius:10px;background:var(--img);display:grid;place-items:center;overflow:hidden}
+.ad-it .th img{width:100%;height:100%;object-fit:contain;padding:4px}.ad-it .th svg{width:70%}
+.ad-it b{display:block;font-size:15px;line-height:1.25}
+.ad-it small{display:block;color:var(--muted);font-size:13px}
+.ad-it .am{margin-top:4px;font-size:14px;color:var(--fg-2)}.ad-it .am strong{color:var(--price);font-size:16px}
+.ad-sum{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--fg-2);padding:0 2px}
+.ad-sum b{color:var(--fg);font-size:18px}
+.ad-ship{font-size:13px;color:var(--fg-2)}.ad-ship b{color:var(--fg)}
+.ad-ship .bar{height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:5px}
+.ad-ship .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber));transition:width .5s}
+.ad-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ad-b .btn{justify-content:center;min-height:46px}
+.ad-tm{height:3px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin:-4px 2px 0}
+.ad-tm i{display:block;height:100%;background:var(--ok);transform-origin:left;animation:adT 7s linear forwards}
+.added:hover .ad-tm i{animation-play-state:paused}
+@keyframes adT{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.btn.done{background:var(--ok)!important;color:#06210f!important}
+@media(max-width:600px){.added{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;width:auto;transform-origin:bottom center;animation-name:addUp}.added::before{display:none}.added.out{animation-name:addDown}
+@keyframes addUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes addDown{to{opacity:0;transform:translateY(40px)}}}
+@media(prefers-reduced-motion:reduce){.added,.added.out,.ad-h .ck{animation:none}.ad-tm{display:none}}
+
 .save{margin:-6px 0 0;color:var(--ok);font-weight:600;font-size:14px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--fg-2)}
 .chk input{width:18px;height:18px;accent-color:var(--red)}
@@ -656,6 +688,7 @@ footer .in{position:relative;z-index:1}
   </div>
 </aside>
 <div class="toast" id="toast" hidden></div>
+<div class="added" id="added" role="dialog" aria-label="Producto agregado al carrito" hidden></div>
 
 <script>
 {
@@ -808,6 +841,26 @@ $('#mscrim').onclick=closeM;$('#modal').addEventListener('click',e=>{if(e.target
 
 /* ---- carrito ---- */
 function add(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save();drawCart()}
+
+/* ---- confirmación al agregar ---- */
+let adT=0;
+function added(key,n,btn){
+ const L=lines(),l=L.find(x=>x.k==key);if(!l)return;let cnt=0,tot=0;L.forEach(x=>{cnt+=x.q;tot+=x.u*x.q});
+ const G=NEG.envioGratis,el=$('#added');
+ el.innerHTML=`<div class="ad-h"><span class="ck">✓</span>Agregado a tu carrito<button class="x" data-adx="1" aria-label="Cerrar">✕</button></div>
+ <div class="ad-it"><div class="th">${l.th}</div><div><b>${esc(l.name)}</b><small>${esc(l.sub)}</small><div class="am">${n} × ${clp(l.u)} = <strong>${clp(l.u*n)}</strong></div></div></div>
+ <div class="ad-sum"><span>Tu carrito: ${cnt} ${cnt===1?'producto':'productos'}</span><b>${clp(tot)}</b></div>
+ ${G?`<div class="ad-ship">${tot>=G?'<b>¡Tienes despacho gratis!</b>':`Te faltan <b>${clp(G-tot)}</b> para despacho gratis`}<div class="bar"><i style="width:${Math.min(100,tot/G*100)}%"></i></div></div>`:''}
+ <div class="ad-b"><button class="btn btn-ghost" data-adx="1">Seguir comprando</button><button class="btn btn-red" data-adgo="1">Ver carrito</button></div>
+ <div class="ad-tm"><i></i></div>`;
+ el.classList.remove('out');el.hidden=false;el.style.animation='none';el.offsetHeight;el.style.animation='';
+ clearTimeout(adT);adT=setTimeout(hideAdded,7000);
+ if(btn){const o=btn.innerHTML;btn.classList.add('done');btn.innerHTML='✓ Agregado';setTimeout(()=>{btn.classList.remove('done');btn.innerHTML=o},1600)}
+}
+function hideAdded(){const el=$('#added');if(el.hidden)return;el.classList.add('out');setTimeout(()=>{el.hidden=true;el.classList.remove('out')},200)}
+$('#added').addEventListener('mouseenter',()=>clearTimeout(adT));
+$('#added').addEventListener('mouseleave',()=>{clearTimeout(adT);adT=setTimeout(hideAdded,3000)});
+$('#added').addEventListener('click',e=>{if(e.target.closest('[data-adx]')){clearTimeout(adT);hideAdded()}if(e.target.closest('[data-adgo]')){clearTimeout(adT);$('#added').hidden=true;open(true)}});
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,1800)}
 function lines(){return Object.keys(cart).map(k=>{const q=cart[k];
  if(k[0]==='k'){const K=KITS[+k.slice(1)],{s,d}=kitPrice(K);return{k,q,name:'Kit '+K.n,sub:K.ids.map(id=>TN[byId(id).t].replace('Filtro de ','')+' '+byId(id).oem).join(' + '),u:d,save:(s-d)*q,th:pic(byId(K.ids[0])),ids:K.ids}}
@@ -841,7 +894,7 @@ function sideRender(){
 }
 const side=v=>{$('#side').classList.toggle('open',v);$('#sscrim').classList.toggle('open',v);$('#openSide').setAttribute('aria-expanded',v);if(v){sideRender();setTimeout(()=>$('#closeSide').focus(),50)}};
 $('#openSide').onclick=()=>side(true);$('#closeSide').onclick=()=>side(false);$('#sscrim').onclick=()=>side(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){side(false);open(false);closeM()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){side(false);open(false);closeM();hideAdded()}});
 $('#side').addEventListener('click',e=>{const t=e.target.closest('[data-sc],[data-sb],[data-close]');if(!t)return;
  if(t.dataset.sc){fc=t.dataset.sc;render();sideRender()}
  if(t.dataset.sb){fb=t.dataset.sb;veh=null;sel={b:fb==='Todas'?'':fb,m:'',y:0};finder();render();sideRender()}
@@ -858,14 +911,14 @@ document.addEventListener('click',e=>{
  if(d.open)openP(d.open);
  if(d.closem)closeM();
  if(d.mp||d.mm){const el=$('#mq');el.textContent=Math.max(1,+el.textContent+(d.mp?1:-1))}
- if(d.madd){fly(t.closest('.mbox'));add(d.madd,+$('#mq').textContent);closeM();toast('Agregado al carrito ✓')}
+ if(d.madd){fly(t.closest('.mbox'));const n=+$('#mq').textContent;add(d.madd,n);closeM();added(d.madd,n)}
  if(d.p||d.m){const id=d.p||d.m,el=$('#u'+id);el.textContent=Math.max(1,+el.textContent+(d.p?1:-1))}
- if(d.add){fly(t.closest('.card'));const el=$('#u'+d.add);add(d.add,+el.textContent);el.textContent=1;toast('Agregado al carrito ✓')}
- if(d.one){fly(t.closest('.sgi,.crow,.spec,.card'));add(d.one,1);toast('Agregado al carrito ✓')}
- if(d.kit){fly(t.closest('.kit')||null);add('k'+d.kit,1);toast('Kit '+KITS[d.kit].n+' agregado ✓')}
+ if(d.add){fly(t.closest('.card'));const el=$('#u'+d.add),n=+el.textContent;add(d.add,n);el.textContent=1;added(d.add,n,t)}
+ if(d.one){fly(t.closest('.sgi,.crow,.spec,.card'));add(d.one,1);if(t.closest('#drawer'))toast('Agregado al carrito ✓');else added(d.one,1,t)}
+ if(d.kit){fly(t.closest('.kit')||null);add('k'+d.kit,1);added('k'+d.kit,1,t)}
  if(d.cp)add(d.cp,1);if(d.cm)add(d.cm,-1);if(d.del){delete cart[d.del];save();drawCart()}
 });
-$('#openCart').onclick=()=>open(true);$('#closeCart').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);
+$('#openCart').onclick=()=>{$('#added').hidden=true;open(true)};$('#closeCart').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);
 $('#clear').onclick=()=>{cart={};save();drawCart()};
 ['#nom','#com','#ent','#pay','#auto','#rec'].forEach(s=>{$(s).addEventListener('input',()=>$('#send').href=wa(msg()));$(s).addEventListener('change',()=>$('#send').href=wa(msg()))});
 $('#q').addEventListener('input',render);
